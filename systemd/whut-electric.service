@@ -1,0 +1,9 @@
+[Unit]
+Description=WHUT Electricity Query and QQ Push
+After=network-online.target
+Wants=network-online.target
+
+[Service]
+Type=oneshot
+WorkingDirectory=/opt/whut-electricity
+ExecStart=/usr/bin/node /opt/whut-electricity/src/index.js

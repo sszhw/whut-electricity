@@ -1,0 +1,41 @@
+{
+  "_comment": "复制本文件为 config/config.json 后填写。此文件可提交，config.json 已被 gitignore 忽略。",
+
+  "api": {
+    "base": "http://nyyzf.whut.edu.cn/ICBS_V2_Server",
+    "casLoginUrl": "https://zhlgd.whut.edu.cn/tpass/login",
+    "casServiceValidate": "http://zhlgd.whut.edu.cn/tpass/serviceValidate",
+    "casService": "http://nyyzf.whut.edu.cn/MobileWebOnlineHall/",
+    "sysid": "1",
+    "ua": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/120.0.0.0 Safari/537.36"
+  },
+
+  "browser": {
+    "chromiumPath": "/usr/bin/chromium",
+    "headless": true
+  },
+
+  "credFile": "config/cas_cred.json",
+  "tokenFile": "config/token",
+
+  "cas": {
+    "_comment": "统一账号凭据；留空则改用下面的凭据文件，或用环境变量注入",
+    "user": "",
+    "pass": ""
+  },
+
+  "push": {
+    "enabled": true,
+    "qq": "",
+    "onebotWs": "ws://127.0.0.1:3001",
+    "onebotToken": ""
+  },
+
+  "report": {
+    "months": 6,
+    "dayWindow": 14,
+    "thresholds": [3, 7, 14],
+    "lowBattery": 20,
+    "roomIndex": 0
+  }
+}

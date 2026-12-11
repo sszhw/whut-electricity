@@ -1,0 +1,17 @@
+# ===== 敏感凭据（务必不要提交）=====
+config/config.json
+config/cas_cred.json
+config/token
+config/*.log
+
+# ===== 依赖 =====
+node_modules/
+
+# ===== 运行产物 =====
+*.log
+*.png
+.DS_Store
+.env
+
+# ===== 旧逆向草稿（内部用，不入库）=====
+*.raw.html

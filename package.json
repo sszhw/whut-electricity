@@ -1,0 +1,20 @@
+{
+  "name": "whut-electricity",
+  "version": "1.0.0",
+  "description": "武汉理工大学宿舍电费自动查询、用量预测与 QQ 推送工具（统一账号 CAS 登录，token 自动刷新）",
+  "main": "src/index.js",
+  "scripts": {
+    "start": "node src/index.js",
+    "dry-run": "node src/index.js --dry-run",
+    "login": "node src/cas-login.js"
+  },
+  "dependencies": {
+    "puppeteer-core": "^23.0.0",
+    "ws": "^8.18.0"
+  },
+  "engines": {
+    "node": ">=18"
+  },
+  "license": "MIT",
+  "private": true
+}

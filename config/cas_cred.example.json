@@ -1,0 +1,5 @@
+{
+  "_comment": "复制为 cas_cred.json 并填写统一账号凭据。cas_cred.json 已被 gitignore 忽略，切勿提交真实账号密码。",
+  "user": "你的统一账号（学号）",
+  "pass": "你的统一账号密码"
+}
