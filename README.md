@@ -2,7 +2,7 @@
 
 武汉理工大学宿舍电费自动查询工具：自动登录刷新 token，查询当前电量、历史用电趋势，预测剩余电量还能用多久，并推送到 QQ。
 
-> 自动运行、无需手动更新 token。
+> 自动运行、无需手动更新 token。另带电量监测守护：电量跌破设定阈值时主动告警。
 
 ---
 
@@ -76,19 +76,52 @@ npm run login                  # 只刷新 token
 node src/index.js --no-login   # 用现有 token 查询，不重新登录
 ```
 
+## 电量监测与低电量告警
+
+`src/watch.js` 是常驻监测脚本，建议配合 timer 每 10 分钟运行一次：
+
+```bash
+npm run watch                  # 监测一次（追踪更新时刻 + 判断是否需告警）
+npm run watch:test             # 只发一条测试消息，验证 QQ 推送链路
+node src/watch.js --dry-run    # 只打印，不推送、不写状态和日志
+
+# 模拟电量验证分档（不会推送、不会写状态）
+WHUT_SIMULATE_REMAIN=8 node src/watch.js --dry-run
+```
+
+**告警规则**（阈值可在 `config/config.json` 的 `watch.thresholds` 中修改，默认 50 / 20 / 10 度）：
+
+| 剩余电量 | 行为 |
+|---|---|
+| 跌破任一张阈值 | 推送一次告警 |
+| 跌到最低档（默认 10 度）后 | 每 6 小时重复提醒，直到充值 |
+| 回到最高阈值（默认 50 度）以上 | 推送"已恢复"，告警复位 |
+| 查询或登录失败 | 告警（同类异常 6 小时内只报一次） |
+
+脚本还会记录抄表时间 `readTime` 的变化时刻，日志里 `[更新]` 行即数据刷新时间点，可据此了解平台每天几点更新。
+监测日志默认写入 `config/watch.log`，查看：
+
+```bash
+tail -f config/watch.log
+```
+
+token 剩余不足 1.5 小时会自动重新登录，因此监测可以长期无人值守运行。
+
 ## 定时自动运行（systemd）
 
 ```bash
 # 假定部署到 /opt/whut-electricity
 sudo cp -r whut-electricity /opt/whut-electricity
 sudo cp systemd/whut-electric.service systemd/whut-electric.timer /etc/systemd/system/
+sudo cp systemd/whut-watch.service systemd/whut-watch.timer /etc/systemd/system/
 sudo systemctl daemon-reload
-sudo systemctl enable --now whut-electric.timer
+sudo systemctl enable --now whut-electric.timer whut-watch.timer
 
-systemctl list-timers whut-electric.timer   # 查看下次执行时间
+systemctl list-timers 'whut-*'   # 查看下次执行时间
 ```
 
-默认每天 08:00 运行一次，可编辑 `systemd/whut-electric.timer` 的 `OnCalendar` 调整。
+- `whut-electric.timer`：每天 08:00 推送电费日报，可编辑 `OnCalendar` 调整
+- `whut-watch.timer`：每 10 分钟监测一次电量，用于低电量告警与更新时刻追踪
 
 ## 安全提示
 

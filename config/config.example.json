@@ -37,5 +37,15 @@
     "thresholds": [3, 7, 14],
     "lowBattery": 20,
     "roomIndex": 0
+  },
+
+  "watch": {
+    "_comment": "电量监测守护（src/watch.js）配置。thresholds 为低电量告警阈值，到达任一档告警一次",
+    "thresholds": [50, 20, 10],
+    "repeatGapHours": 6,
+    "errorGapHours": 6,
+    "refreshWhenTokenHoursLeft": 1.5,
+    "stateFile": "config/watch_state.json",
+    "logFile": "config/watch.log"
   }
 }

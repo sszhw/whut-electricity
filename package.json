@@ -6,7 +6,9 @@
   "scripts": {
     "start": "node src/index.js",
     "dry-run": "node src/index.js --dry-run",
-    "login": "node src/cas-login.js"
+    "login": "node src/cas-login.js",
+    "watch": "node src/watch.js",
+    "watch:test": "node src/watch.js --test-push"
   },
   "dependencies": {
     "puppeteer-core": "^23.0.0",

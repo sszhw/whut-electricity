@@ -58,6 +58,15 @@ const DEFAULTS = {
     lowBattery: 20,
     roomIndex: 0,
   },
+  // 电量监测守护（src/watch.js）相关配置
+  watch: {
+    thresholds: [50, 20, 10],        // 低电量告警阈值（度），到达任一阈值告警一次
+    repeatGapHours: 6,               // 到达最低阈值后，每隔多少小时重复提醒
+    errorGapHours: 6,                // 同类查询/登录异常最短告警间隔
+    refreshWhenTokenHoursLeft: 1.5,  // token 剩余不足该小时数时自动重新登录
+    stateFile: 'config/watch_state.json',
+    logFile: 'config/watch.log',
+  },
 };
 
 function loadConfig() {
@@ -96,9 +105,15 @@ function loadConfig() {
   if (process.env.WHUT_PUSH_ENABLED !== undefined) {
     cfg.push.enabled = /^(1|true|yes)$/i.test(process.env.WHUT_PUSH_ENABLED);
   }
+  if (process.env.WHUT_WATCH_THRESHOLDS) {
+    const list = process.env.WHUT_WATCH_THRESHOLDS.split(',').map(Number).filter(n => !isNaN(n) && n > 0);
+    if (list.length) cfg.watch.thresholds = list;
+  }
 
   cfg.credFile = resolvePath(cfg.credFile);
   cfg.tokenFile = resolvePath(cfg.tokenFile);
+  cfg.watch.stateFile = resolvePath(cfg.watch.stateFile);
+  cfg.watch.logFile = resolvePath(cfg.watch.logFile);
   cfg._configFile = CONFIG_FILE;
   return cfg;
 }

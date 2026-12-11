@@ -2,6 +2,7 @@
 config/config.json
 config/cas_cred.json
 config/token
+config/watch_state.json
 config/*.log
 
 # ===== 依赖 =====
