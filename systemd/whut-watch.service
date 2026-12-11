@@ -1,0 +1,9 @@
+[Unit]
+Description=WHUT electricity monitor (readTime tracking + low-battery alert)
+After=network-online.target
+Wants=network-online.target
+
+[Service]
+Type=oneshot
+WorkingDirectory=/opt/whut-electricity
+ExecStart=/usr/bin/node src/watch.js
